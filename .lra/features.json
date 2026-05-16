@@ -1,0 +1,12 @@
+{
+  "projectName": "openJobsPredator",
+  "features": [
+    {
+      "id": "feat-001",
+      "name": "Project Setup",
+      "description": "Build the 'openJobsPredator' SaaS web app strictly according to the PRD at D:\\workspace\\openJobsPredator\\openJobsPredator-PRD_v1.0.md. CRITICAL: First call read_file on 'openJobsPredator-PRD_v1.0.md' (relative to the",
+      "priority": 1,
+      "passes": false
+    }
+  ]
+}

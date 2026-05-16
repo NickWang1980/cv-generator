@@ -1,0 +1,39 @@
+@page {
+  size: A4;
+  margin: 18mm;
+}
+
+* { box-sizing: border-box; }
+
+body.cv {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: #0E1116;
+  background: #FFFFFF;
+  font-size: 10.5pt;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.cv-header { border-bottom: 1.5pt solid #00A86B; padding-bottom: 8pt; margin-bottom: 14pt; }
+.cv-name { color: #00754A; font-size: 24pt; margin: 0 0 4pt; letter-spacing: -0.01em; }
+.cv-headline { font-size: 12pt; color: #4B5563; margin: 0 0 6pt; }
+.cv-contact { font-size: 9.5pt; color: #4B5563; margin: 0; }
+.cv-contact a { color: #00754A; text-decoration: none; }
+
+.cv-section { margin-top: 14pt; }
+.cv-section h2 {
+  text-transform: uppercase; letter-spacing: 0.08em; font-size: 10pt;
+  color: #00754A; border-bottom: 0.5pt solid #D1D5DB; padding-bottom: 3pt; margin: 0 0 8pt;
+}
+.cv-item { margin-bottom: 10pt; page-break-inside: avoid; }
+.cv-item header { display: flex; justify-content: space-between; align-items: baseline; gap: 8pt; flex-wrap: wrap; }
+.cv-item header strong { font-size: 11pt; }
+.cv-dates { color: #6B7280; font-size: 9.5pt; }
+.cv-loc { color: #6B7280; font-size: 9.5pt; }
+.cv-item p { margin: 3pt 0; }
+.cv-tags { color: #4B5563; font-size: 9.5pt; font-style: italic; }
+.cv-skills { line-height: 1.7; }
+.cv-list { padding-left: 18pt; margin: 0; }
+.cv-list li { margin-bottom: 4pt; }
+
+/* No shadows, no theme colors except brand green accents */

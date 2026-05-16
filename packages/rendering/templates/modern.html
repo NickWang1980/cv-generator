@@ -1,0 +1,138 @@
+{# Modern two-column CV template — A4. Brand green on white per PRD §9.2.9. #}
+<!doctype html>
+<html lang="{{ profile.locale or 'en' }}">
+<head>
+<meta charset="utf-8" />
+<title>{{ profile.first_name }} {{ profile.last_name }} — CV</title>
+<link rel="stylesheet" href="print.css" />
+<style>
+  .cv.modern { display: grid; grid-template-columns: 32% 68%; gap: 14pt; }
+  .cv.modern .sidebar { border-right: 0.5pt solid #D1D5DB; padding-right: 12pt; }
+  .cv.modern .sidebar .cv-section { margin-top: 10pt; }
+  .cv.modern .sidebar h2 { font-size: 9pt; }
+  .cv.modern .main .cv-header { border-bottom: 1.5pt solid #00A86B; padding-bottom: 6pt; margin-bottom: 10pt; }
+  .cv.modern .main .cv-name { font-size: 20pt; margin: 0 0 2pt; }
+  .cv.modern .main .cv-headline { font-size: 11pt; margin: 0; }
+  .cv.modern .contact-list { list-style: none; padding: 0; margin: 0; font-size: 9pt; color: #4B5563; }
+  .cv.modern .contact-list li { margin-bottom: 3pt; word-break: break-all; }
+  .cv.modern .contact-list a { color: #00754A; text-decoration: none; }
+  .cv.modern .sidebar-list { list-style: none; padding: 0; margin: 0; font-size: 9.5pt; }
+  .cv.modern .sidebar-list li { margin-bottom: 3pt; }
+  .cv.modern .skill-chip { display: inline-block; background: #ECFDF5; color: #00754A;
+    border: 0.5pt solid #00A86B; border-radius: 8pt; padding: 1pt 5pt; margin: 0 2pt 3pt 0; font-size: 8.5pt; }
+</style>
+</head>
+<body class="cv modern">
+  <aside class="sidebar">
+    <section class="cv-section">
+      <h2>Contact</h2>
+      <ul class="contact-list">
+        {% if profile.location %}<li>{{ profile.location }}</li>{% endif %}
+        {% if profile.email %}<li>{{ profile.email }}</li>{% endif %}
+        {% if profile.phone %}<li>{{ profile.phone }}</li>{% endif %}
+        {% if profile.linkedin_url %}<li><a href="{{ profile.linkedin_url }}">LinkedIn</a></li>{% endif %}
+        {% if profile.github_url %}<li><a href="{{ profile.github_url }}">GitHub</a></li>{% endif %}
+        {% if profile.website_url %}<li><a href="{{ profile.website_url }}">Website</a></li>{% endif %}
+      </ul>
+    </section>
+
+    {% if skills %}
+    <section class="cv-section">
+      <h2>Skills</h2>
+      <div>
+        {% for s in skills %}<span class="skill-chip">{{ s.name }}</span>{% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    {% if languages %}
+    <section class="cv-section">
+      <h2>Languages</h2>
+      <ul class="sidebar-list">
+        {% for l in languages %}
+        <li>{{ l.name }} <span class="cv-dates">({{ l.proficiency }})</span></li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+
+    {% if certificates %}
+    <section class="cv-section">
+      <h2>Certifications</h2>
+      <ul class="sidebar-list">
+        {% for c in certificates %}
+        <li>
+          <strong>{{ c.name }}</strong><br />
+          <span class="cv-dates">{{ c.issuing_organization }}{% if c.issue_date %} · {{ c.issue_date }}{% endif %}</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+  </aside>
+
+  <main class="main">
+    <header class="cv-header">
+      <h1 class="cv-name">{{ profile.first_name }} {{ profile.last_name }}</h1>
+      <p class="cv-headline">{{ profile.headline }}</p>
+    </header>
+
+    {% if profile.summary %}
+    <section class="cv-section">
+      <h2>Summary</h2>
+      <p>{{ profile.summary }}</p>
+    </section>
+    {% endif %}
+
+    {% if experiences %}
+    <section class="cv-section">
+      <h2>Experience</h2>
+      {% for x in experiences %}
+      <article class="cv-item">
+        <header>
+          <strong>{{ x.title }}</strong> · {{ x.company }}
+          <span class="cv-dates">{{ x.start_date }} — {{ x.end_date or 'Present' }}</span>
+          {% if x.location %}<span class="cv-loc">{{ x.location }}</span>{% endif %}
+        </header>
+        {% if x.description %}<p>{{ x.description }}</p>{% endif %}
+        {% if x.skills_json %}<p class="cv-tags">{{ x.skills_json|join(' · ') }}</p>{% endif %}
+      </article>
+      {% endfor %}
+    </section>
+    {% endif %}
+
+    {% if educations %}
+    <section class="cv-section">
+      <h2>Education</h2>
+      {% for e in educations %}
+      <article class="cv-item">
+        <header>
+          <strong>{{ e.degree }}{% if e.field_of_study %}, {{ e.field_of_study }}{% endif %}</strong>
+          · {{ e.school }}
+          <span class="cv-dates">{{ e.start_date }} — {{ e.end_date or '' }}</span>
+        </header>
+        {% if e.description %}<p>{{ e.description }}</p>{% endif %}
+      </article>
+      {% endfor %}
+    </section>
+    {% endif %}
+
+    {% if projects %}
+    <section class="cv-section">
+      <h2>Projects</h2>
+      {% for p in projects %}
+      <article class="cv-item">
+        <header>
+          <strong>{{ p.name }}</strong>
+          <span class="cv-dates">{{ p.start_date }}{% if p.end_date %} — {{ p.end_date }}{% endif %}</span>
+        </header>
+        {% if p.description %}<p>{{ p.description }}</p>{% endif %}
+        {% if p.url %}<p class="cv-tags"><a href="{{ p.url }}">{{ p.url }}</a></p>{% endif %}
+        {% if p.skills_json %}<p class="cv-tags">{{ p.skills_json|join(' · ') }}</p>{% endif %}
+      </article>
+      {% endfor %}
+    </section>
+    {% endif %}
+  </main>
+</body>
+</html>

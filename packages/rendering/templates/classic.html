@@ -1,0 +1,119 @@
+{# Classic single-column serif CV template — A4. Conservative, no color accents. #}
+<!doctype html>
+<html lang="{{ profile.locale or 'en' }}">
+<head>
+<meta charset="utf-8" />
+<title>{{ profile.first_name }} {{ profile.last_name }} — CV</title>
+<link rel="stylesheet" href="print.css" />
+<style>
+  body.cv.classic {
+    font-family: 'Source Serif Pro', 'Georgia', 'Times New Roman', Times, serif;
+    color: #000000;
+    font-size: 10.5pt;
+    line-height: 1.5;
+  }
+  .cv.classic .cv-header {
+    text-align: center;
+    border-bottom: 0.75pt solid #000000;
+    padding-bottom: 6pt; margin-bottom: 14pt;
+  }
+  .cv.classic .cv-name { color: #000000; font-weight: 700; font-size: 22pt; margin: 0 0 3pt; letter-spacing: 0.02em; }
+  .cv.classic .cv-headline { color: #000000; font-style: italic; font-size: 11pt; margin: 0 0 4pt; }
+  .cv.classic .cv-contact { color: #000000; font-size: 9.5pt; margin: 0; }
+  .cv.classic .cv-contact a { color: #000000; text-decoration: underline; }
+  .cv.classic .cv-section h2 {
+    color: #000000;
+    border-bottom: 0.5pt solid #000000;
+    text-transform: uppercase;
+    font-variant-caps: small-caps;
+    letter-spacing: 0.12em;
+    font-size: 10.5pt;
+    font-weight: 700;
+    padding-bottom: 2pt;
+    margin: 12pt 0 6pt;
+  }
+  .cv.classic .cv-item { margin-bottom: 8pt; }
+  .cv.classic .cv-item header strong { font-weight: 700; }
+  .cv.classic .cv-dates, .cv.classic .cv-loc, .cv.classic .cv-tags { color: #000000; font-style: italic; }
+</style>
+</head>
+<body class="cv classic">
+  <header class="cv-header">
+    <h1 class="cv-name">{{ profile.first_name }} {{ profile.last_name }}</h1>
+    {% if profile.headline %}<p class="cv-headline">{{ profile.headline }}</p>{% endif %}
+    <p class="cv-contact">
+      {% if profile.location %}{{ profile.location }}{% endif %}
+      {% if profile.email %} · {{ profile.email }}{% endif %}
+      {% if profile.phone %} · {{ profile.phone }}{% endif %}
+      {% if profile.linkedin_url %} · <a href="{{ profile.linkedin_url }}">LinkedIn</a>{% endif %}
+      {% if profile.github_url %} · <a href="{{ profile.github_url }}">GitHub</a>{% endif %}
+    </p>
+  </header>
+
+  {% if profile.summary %}
+  <section class="cv-section">
+    <h2>Summary</h2>
+    <p>{{ profile.summary }}</p>
+  </section>
+  {% endif %}
+
+  {% if experiences %}
+  <section class="cv-section">
+    <h2>Experience</h2>
+    {% for x in experiences %}
+    <article class="cv-item">
+      <header>
+        <strong>{{ x.title }}</strong>, {{ x.company }}
+        <span class="cv-dates">{{ x.start_date }} — {{ x.end_date or 'Present' }}</span>
+        {% if x.location %}<span class="cv-loc">· {{ x.location }}</span>{% endif %}
+      </header>
+      {% if x.description %}<p>{{ x.description }}</p>{% endif %}
+    </article>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if educations %}
+  <section class="cv-section">
+    <h2>Education</h2>
+    {% for e in educations %}
+    <article class="cv-item">
+      <header>
+        <strong>{{ e.degree }}{% if e.field_of_study %}, {{ e.field_of_study }}{% endif %}</strong>, {{ e.school }}
+        <span class="cv-dates">{{ e.start_date }} — {{ e.end_date or '' }}</span>
+      </header>
+      {% if e.description %}<p>{{ e.description }}</p>{% endif %}
+    </article>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if skills %}
+  <section class="cv-section">
+    <h2>Skills</h2>
+    <p>{{ skills|map(attribute='name')|join(', ') }}</p>
+  </section>
+  {% endif %}
+
+  {% if certificates %}
+  <section class="cv-section">
+    <h2>Certifications</h2>
+    <ul class="cv-list">
+      {% for c in certificates %}
+      <li>
+        <strong>{{ c.name }}</strong>, {{ c.issuing_organization }}
+        {% if c.issue_date %}<span class="cv-dates">({{ c.issue_date }})</span>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% if languages %}
+  <section class="cv-section">
+    <h2>Languages</h2>
+    <p>{% for l in languages %}{{ l.name }} ({{ l.proficiency }}){% if not loop.last %}; {% endif %}{% endfor %}</p>
+  </section>
+  {% endif %}
+</body>
+</html>

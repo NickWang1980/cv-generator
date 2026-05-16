@@ -1,0 +1,91 @@
+{# Generated CV — A4. Loaded by html_to_pdf via Playwright print path. #}
+<!doctype html>
+<html lang="{{ profile.locale or 'en' }}">
+<head>
+<meta charset="utf-8" />
+<title>{{ profile.first_name }} {{ profile.last_name }} — CV</title>
+<link rel="stylesheet" href="print.css" />
+</head>
+<body class="cv">
+  <header class="cv-header">
+    <h1 class="cv-name">{{ profile.first_name }} {{ profile.last_name }}</h1>
+    <p class="cv-headline">{{ profile.headline }}</p>
+    <p class="cv-contact">
+      {% if profile.location %}{{ profile.location }} · {% endif %}
+      {% if profile.email %}{{ profile.email }} · {% endif %}
+      {% if profile.phone %}{{ profile.phone }} · {% endif %}
+      {% if profile.linkedin_url %}<a href="{{ profile.linkedin_url }}">LinkedIn</a>{% endif %}
+      {% if profile.github_url %} · <a href="{{ profile.github_url }}">GitHub</a>{% endif %}
+    </p>
+  </header>
+
+  {% if profile.summary %}
+  <section class="cv-section">
+    <h2>Summary</h2>
+    <p>{{ profile.summary }}</p>
+  </section>
+  {% endif %}
+
+  {% if experiences %}
+  <section class="cv-section">
+    <h2>Experience</h2>
+    {% for x in experiences %}
+    <article class="cv-item">
+      <header>
+        <strong>{{ x.title }}</strong> · {{ x.company }}
+        <span class="cv-dates">{{ x.start_date }} — {{ x.end_date or 'Present' }}</span>
+        {% if x.location %}<span class="cv-loc">{{ x.location }}</span>{% endif %}
+      </header>
+      <p>{{ x.description }}</p>
+      {% if x.skills_json %}<p class="cv-tags">{{ x.skills_json|join(' · ') }}</p>{% endif %}
+    </article>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if educations %}
+  <section class="cv-section">
+    <h2>Education</h2>
+    {% for e in educations %}
+    <article class="cv-item">
+      <header>
+        <strong>{{ e.degree }}{% if e.field_of_study %}, {{ e.field_of_study }}{% endif %}</strong>
+        · {{ e.school }}
+        <span class="cv-dates">{{ e.start_date }} — {{ e.end_date or '' }}</span>
+      </header>
+      {% if e.description %}<p>{{ e.description }}</p>{% endif %}
+    </article>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if skills %}
+  <section class="cv-section">
+    <h2>Skills</h2>
+    <p class="cv-skills">{{ skills|map(attribute='name')|join(' · ') }}</p>
+  </section>
+  {% endif %}
+
+  {% if certificates %}
+  <section class="cv-section">
+    <h2>Certifications</h2>
+    <ul class="cv-list">
+      {% for c in certificates %}
+      <li>
+        <strong>{{ c.name }}</strong> — {{ c.issuing_organization }}
+        {% if c.issue_date %}<span class="cv-dates">({{ c.issue_date }})</span>{% endif %}
+        {% if c.credential_url %} · <a href="{{ c.credential_url }}">verify</a>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% if languages %}
+  <section class="cv-section">
+    <h2>Languages</h2>
+    <p>{% for l in languages %}{{ l.name }} ({{ l.proficiency }}){% if not loop.last %} · {% endif %}{% endfor %}</p>
+  </section>
+  {% endif %}
+</body>
+</html>

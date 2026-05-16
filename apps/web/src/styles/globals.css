@@ -1,0 +1,163 @@
+/* @import must precede all other statements (CSS spec). */
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+@import '@fontsource/inter/800.css';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/500.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* === Light theme tokens === */
+:root {
+  --bg: #ffffff;
+  --bg-subtle: #f7f8fa;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-sunken: #f2f4f7;
+  --border: #e5e7eb;
+  --border-strong: #d1d5db;
+  --overlay: rgba(14, 17, 22, 0.48);
+
+  --text-primary: #0e1116;
+  --text-secondary: #4b5563;
+  --text-muted: #6b7280;
+  --text-inverse: #ffffff;
+  --text-link: #0066cc;
+  --text-on-accent: #ffffff;
+
+  --accent: #00a86b;
+  --accent-hover: #008f5b;
+  --accent-pressed: #00754a;
+  --accent-soft: #e7f8f0;
+  --accent-soft-fg: #00754a;
+
+  --success: #00a86b;
+  --success-soft: #e7f8f0;
+  --warning: #b45309;
+  --warning-soft: #fef3c7;
+  --danger: #b91c1c;
+  --danger-soft: #fee2e2;
+  --info: #1d4ed8;
+  --info-soft: #dbeafe;
+
+  --score-excellent: #00a86b;
+  --score-good: #65bf8a;
+  --score-fair: #f59e0b;
+  --score-poor: #b91c1c;
+
+  --shadow-xs: 0 1px 1px rgba(14, 17, 22, 0.04);
+  --shadow-sm: 0 1px 2px rgba(14, 17, 22, 0.06), 0 1px 3px rgba(14, 17, 22, 0.04);
+  --shadow-md: 0 4px 8px rgba(14, 17, 22, 0.06), 0 2px 4px rgba(14, 17, 22, 0.04);
+  --shadow-lg: 0 12px 24px rgba(14, 17, 22, 0.08), 0 4px 8px rgba(14, 17, 22, 0.04);
+  --shadow-ring: 0 0 0 3px rgba(0, 168, 107, 0.25);
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-pill: 9999px;
+}
+
+/* === Dark theme tokens === */
+[data-theme='dark'] {
+  --bg: #0b0f12;
+  --bg-subtle: #0e1318;
+  --surface: #11161b;
+  --surface-raised: #181f26;
+  --surface-sunken: #0b1014;
+  --border: #232a33;
+  --border-strong: #2f3742;
+  --overlay: rgba(0, 0, 0, 0.68);
+
+  --text-primary: #f5f7f9;
+  --text-secondary: #c7cdd5;
+  --text-muted: #8b939d;
+  --text-inverse: #0e1116;
+  --text-link: #7ab8ff;
+  --text-on-accent: #08130d;
+
+  --accent: #1fcc85;
+  --accent-hover: #2fe093;
+  --accent-pressed: #16b574;
+  --accent-soft: #0f2a1f;
+  --accent-soft-fg: #7ae6b5;
+
+  --success: #1fcc85;
+  --success-soft: #0f2a1f;
+  --warning: #fbbf24;
+  --warning-soft: #2a1f08;
+  --danger: #f87171;
+  --danger-soft: #2a1212;
+  --info: #60a5fa;
+  --info-soft: #0f1e33;
+
+  --score-excellent: #1fcc85;
+  --score-good: #65d9a0;
+  --score-fair: #fbbf24;
+  --score-poor: #f87171;
+
+  --shadow-xs: 0 1px 1px rgba(0, 0, 0, 0.5);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.55), 0 2px 4px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 12px 24px rgba(0, 0, 0, 0.6), 0 4px 8px rgba(0, 0, 0, 0.45);
+  --shadow-ring: 0 0 0 3px rgba(31, 204, 133, 0.35);
+}
+
+/* === Base === */
+html,
+body,
+#root {
+  height: 100%;
+}
+body {
+  margin: 0;
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+  font-family: 'Inter Variable', 'Inter', 'Glassdoor Sans', 'SF Pro Text', -apple-system,
+    BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+*,
+*::before,
+*::after {
+  border-color: var(--border);
+}
+
+/* === Focus ring === */
+:where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-ring);
+  border-radius: var(--radius-sm);
+}
+
+/* === Numeric tables === */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* === Eyebrow === */
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* === Reduced motion === */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

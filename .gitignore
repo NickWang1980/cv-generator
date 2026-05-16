@@ -1,0 +1,95 @@
+# === Python ===
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+ENV/
+*.egg
+*.egg-info/
+.eggs/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+.installed.cfg
+MANIFEST
+
+# === Environment ===
+.env
+.env.local
+.env.*.local
+
+# === Testing / Coverage ===
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+
+# === Node / Frontend ===
+node_modules/
+dist/
+dist-ssr/
+*.local
+.pnp
+.pnp.js
+.yarn/install-state.gz
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# === Playwright ===
+playwright-report/
+test-results/
+playwright/.cache/
+
+# === Data (runtime) ===
+data/sqlite/*.db
+data/sqlite/*.db-*
+data/sqlite/*.sqlite
+data/sqlite/*.sqlite-*
+data/attachments/*
+!data/.gitkeep
+!data/sqlite/.gitkeep
+!data/attachments/.gitkeep
+*.sqlite-journal
+
+# === IDE / Editor ===
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# === OS ===
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# === Logs ===
+*.log
+logs/
+
+# === Misc ===
+*.bak
+*.tmp

@@ -1,0 +1,59 @@
+services:
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+    volumes: [redis-data:/data]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 3
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    env_file: .env
+    environment:
+      - DATABASE_URL=sqlite+aiosqlite:///./data/sqlite/app.db
+      - REDIS_URL=redis://redis:6379/0
+    volumes:
+      - ./data:/app/data
+      - ./apps:/app/apps
+      - ./packages:/app/packages
+    ports: ["18000:18000"]
+    depends_on:
+      redis: { condition: service_healthy }
+    command: uvicorn apps.api.main:app --host 0.0.0.0 --port 18000 --reload
+
+  worker:
+    build:
+      context: .
+      dockerfile: apps/worker/Dockerfile
+    env_file: .env
+    environment:
+      - DATABASE_URL=sqlite+aiosqlite:///./data/sqlite/app.db
+      - REDIS_URL=redis://redis:6379/0
+      - PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
+    volumes:
+      - ./data:/app/data
+      - ./apps:/app/apps
+      - ./packages:/app/packages
+    depends_on:
+      redis: { condition: service_healthy }
+    # Note: worker image must include `playwright install --with-deps chromium`
+    command: celery -A apps.worker.celery_app worker -l info -Q default,scrape,cv,apply
+
+  web:
+    build:
+      context: ./apps/web
+      dockerfile: Dockerfile
+    environment:
+      - VITE_API_BASE_URL=http://localhost:18000
+    ports: ["15173:15173"]
+    volumes:
+      - ./apps/web:/app
+      - /app/node_modules
+    command: npm run dev -- --host 0.0.0.0
+
+volumes:
+  redis-data:
